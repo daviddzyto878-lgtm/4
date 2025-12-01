@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行业展会情报中心 V4.0</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --primary: #2563eb;
+            --text-main: #0f172a;
+            --text-sub: #64748b;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text-main);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* 顶部通用搜索区 - 双核驱动 */
+        .universal-section {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        .universal-header h2 {
+            margin: 0 0 8px 0;
+            color: #0f172a;
+            font-size: 1.6em;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .univ-btn {
+            flex: 1;
+            min-width: 250px;
+            max-width: 400px;
+            padding: 18px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .univ-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* 两个巨头配色 */
+        .btn-hdx { background: linear-gradient(135deg, #2563eb, #1e40af); } /* 活动行-蓝 */
+        .btn-hdj { background: linear-gradient(135deg, #7c3aed, #5b21b6); } /* 活动家-紫 */
+
+        .btn-icon { margin-right: 12px; font-size: 1.4em; }
+        .btn-text { text-align: left; line-height: 1.2; font-size: 1.1em;}
+        .btn-sub { font-size: 0.75em; opacity: 0.85; font-weight: normal; display: block; margin-top: 2px;}
+
+        /* 网格布局 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            border-top: 5px solid #ccc;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* 垂直板块配色 */
+        .beauty { border-top-color: #f43f5e; }      /* 玫红 */
+        .ecommerce { border-top-color: #10b981; }   /* 翠绿 */
+        .crossborder { border-top-color: #f59e0b; } /* 橙黄 */
+        .ai { border-top-color: #06b6d4; }          /* 青蓝 */
+
+        .card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            background: #fafafa;
+        }
+
+        .icon { font-size: 26px; margin-right: 12px; }
+        .card h3 { margin: 0; font-size: 1.25em; color: #334155; }
+
+        .links-list { padding: 15px 24px 24px 24px; }
+
+        .link-item {
+            display: block;
+            text-decoration: none;
+            padding: 14px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .link-item:last-child { border-bottom: none; }
+
+        .site-name {
+            display: flex;
+            align-items: center;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 1.05em;
+        }
+
+        .site-desc {
+            display: block;
+            font-size: 0.85em;
+            color: #94a3b8;
+        }
+
+        .link-item:hover .site-name { color: var(--primary); }
+
+        .badge {
+            font-size: 0.65em;
+            padding: 3px 8px;
+            border-radius: 20px;
+            margin-left: auto;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .badge-official { background: #fee2e2; color: #b91c1c; }
+        .badge-media { background: #eff6ff; color: #1d4ed8; }
+        .badge-tool { background: #f3f4f6; color: #374151; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="universal-section">
+        <div class="universal-header">
+            <h2>🔍 全网活动总入口</h2>
+            <p style="color: #64748b; margin-top: 5px;">垂直网站找不到？用这两大巨头查漏补缺</p>
+        </div>
+        <div class="btn-group">
+            <a href="https://www.huodongxing.com/events?city=%E5%85%A8%E9%83%A8" target="_blank" class="univ-btn btn-hdx">
+                <span class="btn-icon">🚀</span>
+                <div>
+                    <span class="btn-text">活动行 (Huodongxing)</span>
+                    <span class="btn-sub">大众入口 · 互联网 · 线下沙龙</span>
+                </div>
+            </a>
+            <a href="https://www.huodongjia.com/" target="_blank" class="univ-btn btn-hdj">
+                <span class="btn-icon">👔</span>
+                <div>
+                    <span class="btn-text">活动家 (Business)</span>
+                    <span class="btn-sub">商务入口 · 高端峰会 · 售票</span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="grid">
+        
+        <div class="card beauty">
+            <div class="card-header">
+                <span class="icon">💄</span>
+                <h3>美妆护肤</h3>
+            </div>
+            <div class="links-list">
+                <a href="https://www.cbebaiwen.com/" target="_blank" class="link-item">
+                    <span class="site-name">CBE美容博览会 <span class="badge badge-official">上海大展</span></span>
+                    <span class="site-desc">全球最大的美妆展官方网站，每年5月</span>
+                </a>
+                <a href="http://www.cibe.com/" target="_blank" class="link-item">
+                    <span class="site-name">CIBE中国美博会 <span class="badge badge-official">巡展</span></span>
+                    <span class="site-desc">广州/上海/北京/深圳，老牌美容美发展</span>
+                </a>
+                <a href="http://www.cie-expo.com/" target="_blank" class="link-item">
+                    <span class="site-name">CiE美妆创新展 <span class="badge badge-media">新锐</span></span>
+                    <span class="site-desc">聚焦“创新”和“新品”，找新货源必看</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="card ecommerce">
+            <div class="card-header">
+                <span class="icon">🛒</span>
+                <h3>国内电商</h3>
+            </div>
+            <div class="links-list">
+                <a href="https://www.ebrun.com/conference/" target="_blank" class="link-item">
+                    <span class="site-name">亿邦动力·会议 <span class="badge badge-official">行业风向</span></span>
+                    <span class="site-desc">电商界最权威媒体，会议规格极高</span>
+                </a>
+                <a href="https://www.iyiou.com/activity/" target="_blank" class="link-item">
+                    <span class="site-name">亿欧·活动 <span class="badge badge-media">新消费</span></span>
+                    <span class="site-desc">关注新零售品牌和数字化转型峰会</span>
+                </a>
+                <a href="https://www.woshipm.com/active" target="_blank" class="link-item">
+                    <span class="site-name">PM·活动板块 <span class="badge badge-tool">运营圈</span></span>
+                    <span class="site-desc">有很多电商运营、私域流量的线下课</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="card crossborder">
+            <div class="card-header">
+                <span class="icon">🚢</span>
+                <h3>跨境出海</h3>
+            </div>
+            <div class="links-list">
+                <a href="https://www.cifnews.com/activity" target="_blank" class="link-item">
+                    <span class="site-name">雨果跨境 <span class="badge badge-official">首选</span></span>
+                    <span class="site-desc">跨境电商第一门户，活动日历最全</span>
+                </a>
+                <a href="https://www.baijing.cn/activity/" target="_blank" class="link-item">
+                    <span class="site-name">白鲸出海 <span class="badge badge-media">泛出海</span></span>
+                    <span class="site-desc">游戏/应用/电商出海最权威的社区</span>
+                </a>
+                <a href="https://www.amz123.com/forum" target="_blank" class="link-item">
+                    <span class="site-name">AMZ123 <span class="badge badge-tool">亚马逊</span></span>
+                    <span class="site-desc">卖家工具箱，常有资源对接会信息</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="card ai">
+            <div class="card-header">
+                <span class="icon">🤖</span>
+                <h3>AI & 人工智能</h3>
+            </div>
+            <div class="links-list">
+                <a href="https://www.jiqizhixin.com/" target="_blank" class="link-item">
+                    <span class="site-name">机器之心 <span class="badge badge-official">Tech</span></span>
+                    <span class="site-desc">国内AI媒体Top1，关注其发布的行业大会</span>
+                </a>
+                <a href="https://www.huodongjia.com/tag/466/" target="_blank" class="link-item">
+                    <span class="site-name">活动家·AI会议 <span class="badge badge-tool">Business</span></span>
+                    <span class="site-desc">专门用来找高端、付费的AI行业峰会</span>
+                </a>
+                <a href="https://juejin.cn/events" target="_blank" class="link-item">
+                    <span class="site-name">稀土掘金 <span class="badge badge-media">Dev</span></span>
+                    <span class="site-desc">开发者社区，偏向大模型落地和技术分享</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
